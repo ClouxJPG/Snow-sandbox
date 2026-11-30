@@ -1,5 +1,1 @@
-{
-  "appId": "com.clouxjpg.snowbound",
-  "appName": "Snowbound",
-  "webDir": "www"
-} 
+{"appId":"com.cloux.snowbound","appName":"Snowbound","webDir":"dist","bundledWebRuntime":false}

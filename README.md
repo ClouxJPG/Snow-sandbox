@@ -1,18 +1,18 @@
-# Snowbound — Android build
+# Snowbound — mobile winter sandbox prototype
 
-## Быстрая сборка APK с телефона (GitHub Actions)
+## Android APK from GitHub (phone-friendly)
+1. Upload the contents of this ZIP into your repository (keep `.github/workflows/android.yml`).
+2. Open **Actions** on GitHub.
+3. Select **Build Snowbound APK** → **Run workflow**.
+4. Open the successful run and download the **Snowbound-APK** artifact.
 
-1. Создай новый репозиторий GitHub и загрузи **все файлы и папки из этого архива** в корень репозитория (включая `.github/workflows/android.yml`).
-2. Открой репозиторий → **Actions** → **Build Snowbound APK**.
-3. Если GitHub спросит разрешение на Actions, нажми разрешить.
-4. Выбери **Run workflow** → **Run workflow**.
-5. Дождись зелёного статуса завершения.
-6. Открой запуск workflow, найди **Artifacts** и скачай `Snowbound-debug-apk`.
-7. Распакуй архив artifact и установи `app-debug.apk` на Android. При запросе разреши установку из этого источника.
+## Controls
+- Touch stick: movement
+- Drag the game view: rotate
+- **Dig**: shovel digging (tool must be selected), animated shovel swing and snow counter
+- **Throw snow**: throws the collected snow as a larger mass
+- **Throw snowball**: throws a small snowball
+- Jump button
+- Settings: snowfall amount and day/night lighting, snow-depth slider
 
-При пуше в ветку `main` сборка также запускается автоматически.
-
-## Важно
-- В текущей сборке 3D-движок Three.js загружается с CDN, поэтому при запуске игры нужен интернет.
-- Это ранний прототип: проверяй его на устройстве; не все механики и коллизии доведены.
-- Сборка debug APK не является готовой Google Play release-сборкой.
+This is a prototype, not a fully tested release. The surface digging effect is represented by patches rather than a volumetric snow simulation.
