@@ -1,9 +1,6 @@
 name: Build Snowbound APK
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -31,13 +28,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Prepare web files
+      - name: Build game
+        run: npm run build
+
+      - name: Verify web build
         run: |
-          mkdir -p www
-          cp index.html www/index.html
+          test -f dist/index.html
+          echo "Web build exists"
 
       - name: Create Android project
-        run: npx cap add android
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
 
       - name: Sync Android
         run: npx cap sync android
